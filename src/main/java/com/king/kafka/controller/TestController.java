@@ -26,7 +26,7 @@ public class TestController {
 	public ResponseEntity<Object> send(){
 		var data = List.of("Hello", "World");
 		var resp = Map.of("msg", "Message Sent", "data", data);
-		messageSender.sendMessage(topic, data.toString());
+		messageSender.sendMessage(topic, data.stream().reduce("",  (a, b) -> a + "," + b));
 		return ResponseEntity.ok(resp);
 	}
 

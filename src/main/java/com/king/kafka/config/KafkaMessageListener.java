@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class KafkaMessageListener {
 	
 	@KafkaListener(topics = "${kafka.listener-topic}", groupId = "myGrpId")
-	void listin(ConsumerRecord<String, String> data) {
+	void listin(ConsumerRecord<String, Object> data) {
 		System.out.println("Data = " + data.value());
 	}
 
