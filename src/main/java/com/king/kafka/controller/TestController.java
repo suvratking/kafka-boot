@@ -1,13 +1,13 @@
 package com.king.kafka.controller;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.king.kafka.util.KafkaMessageSender;
 
 @RestController
@@ -23,10 +23,10 @@ public class TestController {
 	}
 	
 	@GetMapping("/")
-	public ResponseEntity<Object> send(){
+	public ResponseEntity<Object> send() throws JsonProcessingException{
 		var data = List.of("Hello", "World");
-		var resp = Map.of("msg", "Message Sent", "data", data);
-		messageSender.sendMessage(topic, data.stream().reduce("",  (a, b) -> a + "," + b));
+		var resp = new Response(data, "Message Sent");
+		messageSender.sendMessage(topic, messageSender.toJsonString(resp));
 		return ResponseEntity.ok(resp);
 	}
 

@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.concurrent.ListenableFuture;
 import org.springframework.util.concurrent.ListenableFutureCallback;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 @Component
 public class KafkaMessageSender {
 
@@ -31,5 +34,13 @@ public class KafkaMessageSender {
 		});
 		
 	}
+	
+	public <T> String toJsonString(T value) throws JsonProcessingException {
+		ObjectMapper mp = new ObjectMapper();
+		String jsonStr = mp.writeValueAsString(value);
+		return jsonStr;
+		
+	}
+	
 
 }
