@@ -13,9 +13,9 @@ import com.king.kafka.controller.Response;
 public class KafkaMessageListener {
 	
 	@KafkaListener(topics = "${kafka.listener-topic}", groupId = "myGrpId")
-	void listin(ConsumerRecord<String, String> data) throws JsonMappingException, JsonProcessingException {
+	void listen(ConsumerRecord<String, String> data) throws JsonMappingException, JsonProcessingException {
 		Response map = new ObjectMapper().readValue(data.value(), Response.class);
-		System.out.println(map);
+		System.out.println("KAFKA DATA = " + map);
 	}
 
 }
