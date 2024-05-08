@@ -1,6 +1,7 @@
 package com.king.kafka.util;
 
 
+import lombok.RequiredArgsConstructor;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.header.Header;
 import org.apache.kafka.common.header.internals.RecordHeader;
@@ -27,16 +28,13 @@ import java.util.List;
 import java.util.Objects;
 
 @Component
-@NoArgsConstructor
-@AllArgsConstructor
 @Slf4j
+@RequiredArgsConstructor
 public class KafkaMessageSender {
 
-	@Autowired
-	private PropertiesData propertiesData;
-	
-	@Autowired
-	private KafkaTemplate<String, String> kafkaTemplate;
+	private final PropertiesData propertiesData;
+	private final KafkaTemplate<String, String> kafkaTemplate;
+	private final ObjectMapper objectMapper;
 
 	public void sendMessage(String topicName, String message, String key) {
 		Header header = new RecordHeader("headerKey", key.getBytes());
@@ -53,8 +51,7 @@ public class KafkaMessageSender {
 	}
 	
 	public <T> String toJsonString(T value) throws JsonProcessingException {
-		ObjectMapper mp = new ObjectMapper();
-        return mp.writeValueAsString(value);
+        return objectMapper.writeValueAsString(value);
 		
 	}
 	
