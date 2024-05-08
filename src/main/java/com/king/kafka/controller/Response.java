@@ -16,7 +16,8 @@ import lombok.ToString;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 	"data",
-	"msg"
+	"msg",
+	"payload"
 })
 @Getter
 @Setter
@@ -31,5 +32,8 @@ public class Response {
 	
 	@JsonProperty("msg")
 	private String msg;
+	
+	@JsonProperty("payload")
+	private String payload;
 
 }

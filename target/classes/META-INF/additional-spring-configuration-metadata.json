@@ -1,5 +1,62 @@
-{"properties": [{
-  "name": "kafka.bootstrapAddress",
-  "type": "java.lang.String",
-  "description": "A description for 'kafka.bootstrapAddress'"
-}]}
+{"properties": [
+  {
+    "name": "kafka.bootstrapAddress",
+    "type": "java.lang.String",
+    "description": "Kafka Bootstrap addredd'"
+  },
+  {
+    "name": "test.data.expression",
+    "type": "java.lang.String",
+    "description": "SPEL Test Expression"
+  },
+  {
+    "name": "test.data.key",
+    "type": "java.lang.String",
+    "description": "SPEL Test Key"
+  },
+  {
+    "name": "kafka.listener-topic",
+    "type": "java.lang.String",
+    "description": "Kafka listner topic"
+  },
+  {
+    "name": "mvel.rule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvel.rule.0.condition'"
+  },
+  {
+    "name": "mvel.rule.0.action",
+    "type": "java.lang.String",
+    "description": "A description for 'mvel.rule.0.action'"
+  },
+  {
+    "name": "mvelRule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.condition'"
+  },
+  {
+    "name": "mvelRule.0.action",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.action'"
+  },
+  {
+    "name": "mvelRule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.condition'"
+  },
+  {
+    "name": "mvelRule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.condition'"
+  },
+  {
+    "name": "mvelRule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.condition'"
+  },
+  {
+    "name": "mvelRule.0.condition",
+    "type": "java.lang.String",
+    "description": "A description for 'mvelRule.0.condition'"
+  }
+]}
