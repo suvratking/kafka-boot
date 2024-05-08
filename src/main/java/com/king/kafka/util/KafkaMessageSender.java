@@ -47,7 +47,7 @@ public class KafkaMessageSender {
 		future.whenComplete((result, ex) -> {
 			if(ex != null)
 				log.info("Exception occurred === {}", ex.getMessage());
-			log.info("Sent message=[{}}] with offset=[{}}]", result, result.getRecordMetadata().offset());
+			log.info("Sent message=[{}] with offset=[{}]", result, result.getRecordMetadata().offset());
 		});
 		
 	}
