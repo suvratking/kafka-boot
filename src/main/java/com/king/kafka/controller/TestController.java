@@ -2,6 +2,7 @@ package com.king.kafka.controller;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -35,9 +36,10 @@ public class TestController {
 	
 	@GetMapping("/")
 	public ResponseEntity<Object> send() throws JsonProcessingException{
-		var data = List.of("Hello", "World");
+		String uuid = UUID.randomUUID().toString();
+		var data = List.of("Hello", "World", uuid);
 		var resp = new Response(data, "Message Sent", "Test Payload");
-		messageSender.sendMessage(topic, messageSender.toJsonString(resp));
+		messageSender.sendMessage(topic, messageSender.toJsonString(resp), uuid);
 		return ResponseEntity.ok(resp);
 	}
 	

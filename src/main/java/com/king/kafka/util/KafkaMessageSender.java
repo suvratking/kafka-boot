@@ -1,6 +1,9 @@
 package com.king.kafka.util;
 
 
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.header.Header;
+import org.apache.kafka.common.header.internals.RecordHeader;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.expression.Expression;
@@ -9,10 +12,7 @@ import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
 import org.springframework.integration.json.JsonPathUtils;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
-import org.springframework.util.concurrent.ListenableFuture;
-import org.springframework.util.concurrent.ListenableFutureCallback;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,6 +23,7 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.List;
 import java.util.Objects;
 
 @Component
@@ -35,11 +36,13 @@ public class KafkaMessageSender {
 	private PropertiesData propertiesData;
 	
 	@Autowired
-	private KafkaTemplate<String, Object> kafkaTemplate;
+	private KafkaTemplate<String, String> kafkaTemplate;
 
-	public void sendMessage(String topicName, Object message) {
+	public void sendMessage(String topicName, String message, String key) {
+		Header header = new RecordHeader("headerKey", key.getBytes());
+		ProducerRecord<String, String> record = new ProducerRecord<>(topicName, null, System.currentTimeMillis(), key, message, List.of(header));
 
-		var future = kafkaTemplate.send(topicName, message);
+		var future = kafkaTemplate.send(record);
 
 		future.whenComplete((result, ex) -> {
 			if(ex != null)
