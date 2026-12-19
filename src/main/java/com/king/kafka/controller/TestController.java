@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import com.king.kafka.mvel.LoanInferenceEngine;
 import com.king.kafka.mvel.RuleEngine;
 import com.king.kafka.util.KafkaMessageSender;
@@ -35,7 +35,7 @@ public class TestController {
 	}
 	
 	@GetMapping("/")
-	public ResponseEntity<Object> send() throws JsonProcessingException{
+	public ResponseEntity<Object> send() throws JacksonException{
 		String uuid = UUID.randomUUID().toString();
 		var data = List.of("Hello", "World", uuid);
 		var resp = new Response(data, "Message Sent", "Test Payload");
@@ -44,7 +44,7 @@ public class TestController {
 	}
 	
 	@PostMapping("/")
-	public ResponseEntity<Object> process(@RequestBody Response data) throws JsonProcessingException, NoSuchMethodException, SecurityException{
+	public ResponseEntity<Object> process(@RequestBody Response data) throws JacksonException, NoSuchMethodException, SecurityException{
 		messageSender.processEspl(data);
 		return ResponseEntity.ok(data);
 	}
