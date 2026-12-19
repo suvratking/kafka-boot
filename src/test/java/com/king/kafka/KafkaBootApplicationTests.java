@@ -6,14 +6,14 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 class KafkaBootApplicationTests {
 
 	@Test
-	void contextLoads() throws JsonProcessingException {
+	void contextLoads() throws JacksonException {
 
 		var data = List.of("Hello", "World");
 		var resp = Map.of("msg", "Message Sent", "data", data);

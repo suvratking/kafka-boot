@@ -15,8 +15,8 @@ import org.springframework.integration.json.JsonPathUtils;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.king.kafka.config.PropertiesData;
 import com.king.kafka.controller.Response;
 
@@ -50,7 +50,7 @@ public class KafkaMessageSender {
 		
 	}
 	
-	public <T> String toJsonString(T value) throws JsonProcessingException {
+	public <T> String toJsonString(T value) throws JacksonException {
         return objectMapper.writeValueAsString(value);
 		
 	}
